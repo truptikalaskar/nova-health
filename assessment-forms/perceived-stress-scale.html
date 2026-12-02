@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perceived Stress Scale (PSS)</title>
+<style>
+:root{
+  --navy:#152241; --navy-2:#1E2E52; --blue:#2F6FED; --blue-dark:#1D4ED8;
+  --bg:#F4F6FA; --card:#FFFFFF; --line:#E3E7EF; --ink:#1F2937; --ink-2:#6B7280;
+  --ink-3:#9AA3B2; --tint:#EAF1FF; --green:#16A34A; --green-bg:#E9F9EF; --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:'Segoe UI',Roboto,Arial,sans-serif;background:#111726;color:var(--ink);font-size:14px;-webkit-font-smoothing:antialiased;display:flex;align-items:center;justify-content:center;padding:24px}
+.modal{width:100%;max-width:900px;max-height:90vh;background:var(--card);border-radius:var(--radius);box-shadow:0 24px 64px rgba(0,0,0,.4);overflow:hidden;display:flex;flex-direction:column}
+.modal-header{flex:none;display:flex;align-items:center;justify-content:space-between;padding:18px 26px;border-bottom:1px solid var(--line)}
+.modal-header h1{font-size:16px;margin:0;color:#101828;font-weight:700;line-height:1.35}
+.modal-close{flex:none;width:30px;height:30px;border-radius:8px;border:none;background:transparent;color:var(--ink-2);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:#F1F4F9;color:var(--ink)}
+.modal-body{flex:1 1 auto;overflow-y:auto}
+.meta-block{padding:22px 32px 4px}
+.meta-row{display:flex;flex-wrap:wrap;gap:14px}
+.meta-fld{flex:1;min-width:160px}
+.meta-fld label{display:block;font-size:12px;color:var(--ink-2);margin-bottom:5px;font-weight:600}
+.meta-fld input,.meta-fld select{width:100%;height:38px;border:1px solid var(--line);border-radius:8px;padding:0 12px;font-family:inherit;font-size:13px;color:var(--ink);background:#fff}
+.instructions{margin:20px 32px 0;background:var(--tint);border:1px solid #D7E6FF;border-radius:10px;padding:14px 16px;font-size:13px;color:#1E3A6E;line-height:1.6}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:16px 32px 0}
+.legend span{background:#F1F4F9;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;color:var(--ink-2);font-weight:600}
+.legend b{color:var(--navy);margin-right:4px}
+.qlist{padding:8px 0 4px;margin-top:6px}
+.qrow{display:flex;gap:16px;align-items:flex-start;padding:16px 32px;border-top:1px solid var(--line)}
+.qrow:nth-child(odd){background:#FAFBFD}
+.qnum{width:26px;height:26px;border-radius:7px;background:var(--tint);color:var(--blue-dark);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none;margin-top:2px}
+.qtext{flex:1;font-size:13.5px;line-height:1.6;color:var(--ink)}
+.qtext .sub{display:inline-block;background:#FEF3C7;color:#92400E;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;margin-left:8px;vertical-align:middle}
+.qopts{display:flex;gap:14px;flex:none}
+.opt{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;color:var(--ink-2);font-weight:600;min-width:46px;text-align:center}
+.opt input{width:17px;height:17px;accent-color:var(--navy)}
+.score-box{margin:24px 32px 32px;background:#F7F9FC;border:1px dashed var(--line);border-radius:10px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.score-box .lbl{font-size:13px;font-weight:700;color:var(--navy)}
+.score-box .val{font-size:20px;font-weight:800;color:var(--blue-dark)}
+.score-box .band{font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px}
+.band.low{background:var(--green-bg);color:var(--green)}
+.band.mod{background:#FEF3C7;color:#92400E}
+.band.high{background:#FEE2E2;color:#B91C1C}
+.modal-footer{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 26px;border-top:1px solid var(--line);background:#fff}
+.legend-text{font-size:12px;color:var(--ink-2);font-weight:600}
+.footer-actions{display:flex;gap:10px}
+.btn-cancel{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:9px;padding:10px 22px;font-weight:600;font-size:13px;cursor:pointer}
+.btn-cancel:hover{background:#F7F9FC}
+.btn-save{border:none;background:var(--navy);color:#fff;border-radius:9px;padding:10px 26px;font-weight:600;font-size:13px;cursor:pointer}
+.btn-save:hover{background:var(--navy-2)}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--navy);color:#fff;padding:10px 18px;border-radius:9px;font-size:13px;font-weight:600;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:translateY(0)}
+@media print{body{background:#fff;display:block;padding:0}.modal{max-width:100%;max-height:none;box-shadow:none;border-radius:0}.modal-footer,.toast{display:none}}
+@media (max-width:680px){.qrow{flex-direction:column}.qopts{align-self:stretch;justify-content:space-between}}
+</style>
+</head>
+<body>
+
+<div class="modal">
+  <div class="modal-header">
+    <h1>Perceived Stress Scale (PSS-10)</h1>
+    <button class="modal-close" onclick="cancelForm()" title="Close" aria-label="Close">&times;</button>
+  </div>
+
+  <form class="modal-body" id="pssForm">
+    <div class="meta-block">
+      <div class="meta-row">
+        <div class="meta-fld"><label>Client Name</label><input type="text" name="clientName"></div>
+        <div class="meta-fld"><label>Date Administered</label><input type="date" name="dateAdministered"></div>
+      </div>
+    </div>
+
+    <div class="instructions">
+      The questions in this scale ask about your feelings and thoughts <b>during the last month</b>. In each case, indicate how often you felt or thought a certain way. Answer fairly quickly — indicate the alternative that seems like a reasonable estimate, rather than counting exact occurrences.
+    </div>
+
+    <div class="legend">
+      <span><b>0</b>Never</span><span><b>1</b>Almost never</span><span><b>2</b>Sometimes</span><span><b>3</b>Fairly often</span><span><b>4</b>Very often</span>
+    </div>
+
+    <div class="qlist" id="pssItems"></div>
+
+    <div class="score-box">
+      <div>
+        <div class="lbl">Total PSS-10 Score</div>
+        <div class="val"><span id="pssScore">0</span> / 40</div>
+      </div>
+      <div class="band low" id="pssBand">Not yet scored</div>
+    </div>
+  </form>
+
+  <div class="modal-footer">
+    <div class="legend-text" id="progressLabel">0 of 10 answered</div>
+    <div class="footer-actions">
+      <button class="btn-cancel" onclick="cancelForm()">Cancel</button>
+      <button class="btn-save" onclick="submitForm()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ITEMS = [
+  "In the last month, how often have you been upset because of something that happened unexpectedly?",
+  "In the last month, how often have you felt that you were unable to control the important things in your life?",
+  "In the last month, how often have you felt nervous and stressed?",
+  "In the last month, how often have you felt confident about your ability to handle your personal problems?",
+  "In the last month, how often have you felt that things were going your way?",
+  "In the last month, how often have you found that you could not cope with all the things that you had to do?",
+  "In the last month, how often have you been able to control irritations in your life?",
+  "In the last month, how often have you felt that you were on top of things?",
+  "In the last month, how often have you been angered because of things that happened that were outside of your control?",
+  "In the last month, how often have you felt difficulties were piling up so high that you could not overcome them?"
+];
+const REVERSED = [4,5,7,8];
+
+const list = document.getElementById('pssItems');
+ITEMS.forEach((text,i)=>{
+  const n = i+1;
+  const rev = REVERSED.includes(n);
+  const row = document.createElement('div');
+  row.className = 'qrow';
+  row.innerHTML = `
+    <div class="qnum">${n}</div>
+    <div class="qtext">${text}${rev ? '<span class="sub">reverse-scored</span>' : ''}</div>
+    <div class="qopts">
+      ${[0,1,2,3,4].map(v=>`<label class="opt"><input type="radio" name="q${n}" value="${v}" onchange="recalc()">${v}</label>`).join('')}
+    </div>`;
+  list.appendChild(row);
+});
+
+function recalc(){
+  let total=0, answered=0;
+  ITEMS.forEach((_,i)=>{
+    const n=i+1;
+    const sel = document.querySelector(`input[name="q${n}"]:checked`);
+    if(sel){
+      answered++;
+      const raw = Number(sel.value);
+      total += REVERSED.includes(n) ? (4 - raw) : raw;
+    }
+  });
+  document.getElementById('pssScore').textContent = total;
+  document.getElementById('progressLabel').textContent = `${answered} of ${ITEMS.length} answered`;
+  const band = document.getElementById('pssBand');
+  if(answered < ITEMS.length){
+    band.textContent = 'Not yet scored'; band.className = 'band low';
+  } else if(total <= 13){
+    band.textContent = 'Low stress'; band.className = 'band low';
+  } else if(total <= 26){
+    band.textContent = 'Moderate stress'; band.className = 'band mod';
+  } else {
+    band.textContent = 'High perceived stress'; band.className = 'band high';
+  }
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 1800);
+}
+
+function cancelForm(){
+  if(confirm('Discard changes and reset this form?')){
+    document.getElementById('pssForm').reset();
+    recalc();
+    showToast('Changes discarded');
+  }
+}
+
+function submitForm(){
+  const answered = document.querySelectorAll('#pssItems input:checked').length;
+  if(answered < ITEMS.length){
+    showToast(`Please answer all ${ITEMS.length} items before submitting`);
+    return;
+  }
+  showToast('Perceived Stress Scale saved');
+}
+</script>
+</body>
+</html>

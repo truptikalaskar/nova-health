@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACE-Q — Adverse Childhood Experiences Questionnaire</title>
+<style>
+:root{
+  --navy:#152241; --navy-2:#1E2E52; --blue:#2F6FED; --blue-dark:#1D4ED8;
+  --bg:#F4F6FA; --card:#FFFFFF; --line:#E3E7EF; --ink:#1F2937; --ink-2:#6B7280;
+  --ink-3:#9AA3B2; --tint:#EAF1FF; --green:#16A34A; --green-bg:#E9F9EF; --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:'Segoe UI',Roboto,Arial,sans-serif;background:#111726;color:var(--ink);font-size:14px;-webkit-font-smoothing:antialiased;display:flex;align-items:center;justify-content:center;padding:24px}
+.modal{width:100%;max-width:900px;max-height:90vh;background:var(--card);border-radius:var(--radius);box-shadow:0 24px 64px rgba(0,0,0,.4);overflow:hidden;display:flex;flex-direction:column}
+.modal-header{flex:none;display:flex;align-items:center;justify-content:space-between;padding:18px 26px;border-bottom:1px solid var(--line)}
+.modal-header h1{font-size:16px;margin:0;color:#101828;font-weight:700;line-height:1.35}
+.modal-close{flex:none;width:30px;height:30px;border-radius:8px;border:none;background:transparent;color:var(--ink-2);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:#F1F4F9;color:var(--ink)}
+.modal-body{flex:1 1 auto;overflow-y:auto}
+.meta-block{padding:22px 32px 4px}
+.meta-row{display:flex;flex-wrap:wrap;gap:14px}
+.meta-fld{flex:1;min-width:160px}
+.meta-fld label{display:block;font-size:12px;color:var(--ink-2);margin-bottom:5px;font-weight:600}
+.meta-fld input,.meta-fld select{width:100%;height:38px;border:1px solid var(--line);border-radius:8px;padding:0 12px;font-family:inherit;font-size:13px;color:var(--ink);background:#fff}
+.instructions{margin:20px 32px 0;background:var(--tint);border:1px solid #D7E6FF;border-radius:10px;padding:14px 16px;font-size:13px;color:#1E3A6E;line-height:1.5}
+.col-head{display:flex;gap:16px;padding:0 32px;margin-top:18px}
+.col-head .sp{flex:1}
+.col-head .lbl{flex:none;display:flex;gap:22px}
+.col-head .lbl span{min-width:44px;text-align:center;font-size:11px;font-weight:700;color:var(--ink-2);text-transform:uppercase;letter-spacing:.02em}
+.qlist{padding:8px 0 4px;margin-top:6px}
+.qrow{display:flex;gap:16px;align-items:flex-start;padding:16px 32px;border-top:1px solid var(--line)}
+.qrow:nth-child(odd){background:#FAFBFD}
+.qnum{width:26px;height:26px;border-radius:7px;background:var(--tint);color:var(--blue-dark);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none;margin-top:2px}
+.qtext{flex:1;font-size:13.5px;line-height:1.6;color:var(--ink)}
+.qtext .sub{display:block;color:var(--ink-2);font-size:12px;margin-top:4px}
+.qtext .orsep{display:block;color:var(--ink-3);font-size:11px;font-weight:700;margin:4px 0;text-transform:uppercase}
+.qopts{display:flex;gap:22px;flex:none}
+.opt{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--ink-2);font-weight:600;min-width:44px}
+.opt input{width:17px;height:17px;accent-color:var(--navy)}
+.score-box{margin:24px 32px 32px;background:#F7F9FC;border:1px dashed var(--line);border-radius:10px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.score-box .lbl{font-size:13px;font-weight:700;color:var(--navy)}
+.score-box .val{font-size:20px;font-weight:800;color:var(--blue-dark)}
+.ref{margin:0 32px 28px;font-size:11.5px;color:var(--ink-3);line-height:1.6;border-top:1px solid var(--line);padding-top:16px}
+.modal-footer{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 26px;border-top:1px solid var(--line);background:#fff}
+.legend-text{font-size:12px;color:var(--ink-2);font-weight:600}
+.footer-actions{display:flex;gap:10px}
+.btn-cancel{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:9px;padding:10px 22px;font-weight:600;font-size:13px;cursor:pointer}
+.btn-cancel:hover{background:#F7F9FC}
+.btn-save{border:none;background:var(--navy);color:#fff;border-radius:9px;padding:10px 26px;font-weight:600;font-size:13px;cursor:pointer}
+.btn-save:hover{background:var(--navy-2)}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--navy);color:#fff;padding:10px 18px;border-radius:9px;font-size:13px;font-weight:600;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:translateY(0)}
+@media print{body{background:#fff;display:block;padding:0}.modal{max-width:100%;max-height:none;box-shadow:none;border-radius:0}.modal-footer,.toast{display:none}}
+@media (max-width:680px){.qrow{flex-direction:column}.qopts{align-self:stretch;justify-content:space-between}.col-head{display:none}}
+</style>
+</head>
+<body>
+
+<div class="modal">
+  <div class="modal-header">
+    <h1>Adverse Childhood Experiences Questionnaire (ACE-Q)</h1>
+    <button class="modal-close" onclick="cancelForm()" title="Close" aria-label="Close">&times;</button>
+  </div>
+
+  <form class="modal-body" id="aceForm">
+    <div class="meta-block">
+      <div class="meta-row">
+        <div class="meta-fld"><label>Client Name</label><input type="text" name="clientName"></div>
+        <div class="meta-fld"><label>Date of Birth</label><input type="date" name="dob"></div>
+        <div class="meta-fld"><label>Date Administered</label><input type="date" name="dateAdministered"></div>
+      </div>
+    </div>
+
+    <div class="instructions">
+      <b>Instructions:</b> While you were growing up, during your first 18 years of life — please answer each question below.
+    </div>
+
+    <div class="col-head">
+      <div class="sp"></div>
+      <div class="lbl"><span>No</span><span>Yes</span></div>
+    </div>
+
+    <div class="qlist" id="aceItems"></div>
+
+    <div class="score-box">
+      <div class="lbl">Total ACE Score</div>
+      <div class="val"><span id="aceScore">0</span> / 10</div>
+    </div>
+
+    <div class="ref">
+      <b>Developer Reference:</b> Felitti, V. J., Anda, R. F., Nordenberg, D., Williamson, D. F., Spitz, A. M., Edwards, V., Koss, M. P., &amp; Marks, J. S. (1998). Relationship of childhood abuse and household dysfunction to many of the leading causes of death in adults. The Adverse Childhood Experiences (ACE) Study. <i>American Journal of Preventive Medicine, 14</i>(4), 245–258.
+    </div>
+  </form>
+
+  <div class="modal-footer">
+    <div class="legend-text" id="progressLabel">0 of 10 answered</div>
+    <div class="footer-actions">
+      <button class="btn-cancel" onclick="cancelForm()">Cancel</button>
+      <button class="btn-save" onclick="submitForm()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ITEMS = [
+  ["Did a parent or other adult in the household often…","Swear at you, insult you, put you down, or humiliate you?","Act in a way that made you afraid that you might be physically hurt?"],
+  ["Did a parent or other adult in the household often…","Push, grab, slap, or throw something at you?","Ever hit you so hard that you had marks or were injured?"],
+  ["Did an adult or person at least 5 years older than you ever…","Touch or fondle you or have you touch their body in a sexual way?","Try to or actually have oral, anal, or vaginal sex with you?"],
+  ["Did you often feel that…","No one in your family loved you or thought you were important or special?","Your family didn't look out for each other, feel close to each other, or support each other?"],
+  ["Did you often feel that…","You didn't have enough to eat, had to wear dirty clothes, and had no one to protect you?","Your parents were too drunk or high to take care of you or take you to the doctor if you needed it?"],
+  [null,"Were your parents ever separated or divorced?"],
+  ["Was your mother or stepmother:","Often pushed, grabbed, slapped, or had something thrown at her?","Sometimes or often kicked, bitten, hit with a fist, or hit with something hard?","Ever repeatedly hit over at least a few minutes or threatened with a gun or knife?"],
+  [null,"Did you live with anyone who was a problem drinker or alcoholic or who used street drugs?"],
+  [null,"Was a household member depressed or mentally ill or did a household member attempt suicide?"],
+  [null,"Did a household member go to prison?"]
+];
+
+const list = document.getElementById('aceItems');
+ITEMS.forEach((lines,i)=>{
+  const n = i+1;
+  const lead = lines[0];
+  const body = lines.slice(1);
+  const textHtml = (lead ? `${lead}<br>` : '') + body.map((b,idx)=> idx>0 ? `<span class="orsep">or</span>${b}` : b).join('');
+  const row = document.createElement('div');
+  row.className = 'qrow';
+  row.innerHTML = `
+    <div class="qnum">${n}</div>
+    <div class="qtext">${textHtml}</div>
+    <div class="qopts">
+      <label class="opt"><input type="radio" name="q${n}" value="0" onchange="recalc()">0</label>
+      <label class="opt"><input type="radio" name="q${n}" value="1" onchange="recalc()">1</label>
+    </div>`;
+  list.appendChild(row);
+});
+
+function recalc(){
+  let total=0, answered=0;
+  ITEMS.forEach((_,i)=>{
+    const n=i+1;
+    const sel = document.querySelector(`input[name="q${n}"]:checked`);
+    if(sel){ answered++; total += Number(sel.value); }
+  });
+  document.getElementById('aceScore').textContent = total;
+  document.getElementById('progressLabel').textContent = `${answered} of ${ITEMS.length} answered`;
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 1800);
+}
+
+function cancelForm(){
+  if(confirm('Discard changes and reset this form?')){
+    document.getElementById('aceForm').reset();
+    recalc();
+    showToast('Changes discarded');
+  }
+}
+
+function submitForm(){
+  const answered = document.querySelectorAll('#aceItems input:checked').length;
+  if(answered < ITEMS.length){
+    showToast(`Please answer all ${ITEMS.length} items before submitting`);
+    return;
+  }
+  showToast('ACE-Q saved');
+}
+</script>
+</body>
+</html>

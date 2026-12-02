@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Criminal Sentiments Scale (CSS-M)</title>
+<style>
+:root{
+  --navy:#152241; --navy-2:#1E2E52; --blue:#2F6FED; --blue-dark:#1D4ED8;
+  --bg:#F4F6FA; --card:#FFFFFF; --line:#E3E7EF; --ink:#1F2937; --ink-2:#6B7280;
+  --ink-3:#9AA3B2; --tint:#EAF1FF; --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:'Segoe UI',Roboto,Arial,sans-serif;background:#111726;color:var(--ink);font-size:14px;-webkit-font-smoothing:antialiased;display:flex;align-items:center;justify-content:center;padding:24px}
+.modal{width:100%;max-width:900px;max-height:90vh;background:var(--card);border-radius:var(--radius);box-shadow:0 24px 64px rgba(0,0,0,.4);overflow:hidden;display:flex;flex-direction:column}
+.modal-header{flex:none;display:flex;align-items:center;justify-content:space-between;padding:18px 26px;border-bottom:1px solid var(--line)}
+.modal-header h1{font-size:16px;margin:0;color:#101828;font-weight:700;line-height:1.35}
+.modal-close{flex:none;width:30px;height:30px;border-radius:8px;border:none;background:transparent;color:var(--ink-2);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:#F1F4F9;color:var(--ink)}
+.modal-body{flex:1 1 auto;overflow-y:auto}
+.meta-block{padding:22px 32px 4px}
+.meta-row{display:flex;flex-wrap:wrap;gap:14px}
+.meta-fld{flex:1;min-width:160px}
+.meta-fld label{display:block;font-size:12px;color:var(--ink-2);margin-bottom:5px;font-weight:600}
+.meta-fld input{width:100%;height:38px;border:1px solid var(--line);border-radius:8px;padding:0 12px;font-family:inherit;font-size:13px;color:var(--ink);background:#fff}
+.instructions{margin:20px 32px 0;background:var(--tint);border:1px solid #D7E6FF;border-radius:10px;padding:14px 16px;font-size:13px;color:#1E3A6E;line-height:1.6}
+.instructions b.note{display:block;margin-top:6px;color:#1E3A6E}
+.col-head{display:flex;gap:16px;padding:0 32px;margin-top:18px}
+.col-head .sp{flex:1}
+.col-head .lbl{flex:none;display:flex;gap:14px}
+.col-head .lbl span{min-width:38px;text-align:center;font-size:11px;font-weight:700;color:var(--ink-2);text-transform:uppercase}
+.qlist{padding:8px 0 4px;margin-top:6px}
+.qrow{display:flex;gap:16px;align-items:center;padding:12px 32px;border-top:1px solid var(--line)}
+.qrow:nth-child(odd){background:#FAFBFD}
+.qnum{width:24px;height:24px;border-radius:6px;background:var(--tint);color:var(--blue-dark);font-weight:700;font-size:11.5px;display:flex;align-items:center;justify-content:center;flex:none}
+.qtext{flex:1;font-size:13px;line-height:1.5;color:var(--ink)}
+.qopts{display:flex;gap:14px;flex:none}
+.opt{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;color:var(--ink-2);font-weight:700;min-width:38px}
+.opt input{width:16px;height:16px;accent-color:var(--navy)}
+.modal-footer{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 26px;border-top:1px solid var(--line);background:#fff}
+.legend-text{font-size:12px;color:var(--ink-2);font-weight:600}
+.footer-actions{display:flex;gap:10px}
+.btn-cancel{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:9px;padding:10px 22px;font-weight:600;font-size:13px;cursor:pointer}
+.btn-cancel:hover{background:#F7F9FC}
+.btn-save{border:none;background:var(--navy);color:#fff;border-radius:9px;padding:10px 26px;font-weight:600;font-size:13px;cursor:pointer}
+.btn-save:hover{background:var(--navy-2)}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--navy);color:#fff;padding:10px 18px;border-radius:9px;font-size:13px;font-weight:600;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:translateY(0)}
+@media print{body{background:#fff;display:block;padding:0}.modal{max-width:100%;max-height:none;box-shadow:none;border-radius:0}.modal-footer,.toast{display:none}}
+@media (max-width:680px){.qrow{flex-direction:column;align-items:flex-start}.qopts{align-self:stretch;justify-content:space-between}.col-head{display:none}}
+</style>
+</head>
+<body>
+
+<div class="modal">
+  <div class="modal-header">
+    <h1>Criminal Sentiments Scale (CSS-M)</h1>
+    <button class="modal-close" onclick="cancelForm()" title="Close" aria-label="Close">&times;</button>
+  </div>
+
+  <form class="modal-body" id="cssForm">
+    <div class="meta-block">
+      <div class="meta-row">
+        <div class="meta-fld"><label>Client Name</label><input type="text" name="clientName"></div>
+        <div class="meta-fld"><label>Date</label><input type="date" name="dateAdministered"></div>
+      </div>
+    </div>
+
+    <div class="instructions">
+      This is not a test, and there are no "right" and "wrong" answers. Following are some statements, with which you may agree or disagree. Select the answer that best represents your feeling about the statement, or your general feeling or the way you usually feel about it. Please answer every statement.
+      <b class="note">A = Agree &nbsp;·&nbsp; U = Uncertain &nbsp;·&nbsp; D = Disagree</b>
+    </div>
+
+    <div class="col-head">
+      <div class="sp"></div>
+      <div class="lbl"><span>A</span><span>U</span><span>D</span></div>
+    </div>
+
+    <div class="qlist" id="cssItems"></div>
+  </form>
+
+  <div class="modal-footer">
+    <div class="legend-text" id="progressLabel">0 of 41 answered</div>
+    <div class="footer-actions">
+      <button class="btn-cancel" onclick="cancelForm()">Cancel</button>
+      <button class="btn-save" onclick="submitForm()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ITEMS = [
+"Pretty well all laws deserve our respect.",
+"It's our duty to obey all laws.",
+"Laws are usually bad.",
+"The law is rotten to the core.",
+"You cannot respect the law because it's there only to help a small and selfish group of people.",
+"All laws should be obeyed just because they are laws.",
+"The law does not help the average person.",
+"The law is good.",
+"Law and justice are the same thing.",
+"The law makes slaves out of most people for few people on the top.",
+"Almost any jury can be fixed.",
+"You cannot get justice in court.",
+"Lawyers are honest.",
+"The prosecution often produces fake witnesses.",
+"Judges are honest and kind.",
+"Court decisions are pretty well always fair.",
+"Just about anything can be fixed in court if you have enough money.",
+"A judge is a good person.",
+"The police are honest.",
+"A cop is a friend to people in need.",
+"Life would be better with fewer cops.",
+"The police should be paid more for their work.",
+"The police are as crooked as the people they arrest.",
+"Society would be better off if there were more police.",
+"The police almost never help people.",
+"Sometimes a person like me has to break the law to get ahead in life.",
+"Most successful people broke the law to get ahead in life.",
+"You should always obey the law, even if it keeps you from getting ahead in life.",
+"It is okay to break the law as long as you don't get caught.",
+"Most people would commit crimes if they know they wouldn't get caught.",
+"There is never a good reason to break the law.",
+"A hungry man has the right to steal.",
+"It is okay to get around the law as long as you don't actually break it.",
+"You should only obey those laws that are reasonable.",
+"You are crazy to work for a living if there is an easier way, even if it means breaking the law.",
+"People who have broken the law have the same sorts of ideas about life as me.",
+"I prefer to be with people who obey the law rather than people who break the law.",
+"I'm more like a professional criminal than people who break the law now and then.",
+"People who have been in trouble with the law are more like me than people who don't have trouble with the law.",
+"I have very little in common with people who never break the law.",
+"No one who breaks the law can be my friend."
+];
+
+const list = document.getElementById('cssItems');
+ITEMS.forEach((text,i)=>{
+  const n = i+1;
+  const row = document.createElement('div');
+  row.className = 'qrow';
+  row.innerHTML = `
+    <div class="qnum">${n}</div>
+    <div class="qtext">${text}</div>
+    <div class="qopts">
+      <label class="opt"><input type="radio" name="q${n}" value="A" onchange="recalc()">A</label>
+      <label class="opt"><input type="radio" name="q${n}" value="U" onchange="recalc()">U</label>
+      <label class="opt"><input type="radio" name="q${n}" value="D" onchange="recalc()">D</label>
+    </div>`;
+  list.appendChild(row);
+});
+
+function recalc(){
+  const answered = document.querySelectorAll('#cssItems input:checked').length;
+  document.getElementById('progressLabel').textContent = `${answered} of ${ITEMS.length} answered`;
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 1800);
+}
+
+function cancelForm(){
+  if(confirm('Discard changes and reset this form?')){
+    document.getElementById('cssForm').reset();
+    recalc();
+    showToast('Changes discarded');
+  }
+}
+
+function submitForm(){
+  const answered = document.querySelectorAll('#cssItems input:checked').length;
+  if(answered < ITEMS.length){
+    showToast(`Please answer all ${ITEMS.length} statements before submitting`);
+    return;
+  }
+  showToast('Criminal Sentiments Scale saved');
+}
+</script>
+</body>
+</html>

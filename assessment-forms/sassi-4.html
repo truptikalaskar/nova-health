@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SASSI-4 Adult Form</title>
+<style>
+:root{
+  --navy:#152241; --navy-2:#1E2E52; --blue:#2F6FED; --blue-dark:#1D4ED8;
+  --bg:#F4F6FA; --card:#FFFFFF; --line:#E3E7EF; --ink:#1F2937; --ink-2:#6B7280;
+  --ink-3:#9AA3B2; --tint:#EAF1FF; --amber-bg:#FFF7E6; --amber:#92400E; --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:'Segoe UI',Roboto,Arial,sans-serif;background:#111726;color:var(--ink);font-size:14px;-webkit-font-smoothing:antialiased;display:flex;align-items:center;justify-content:center;padding:24px}
+.modal{width:100%;max-width:1080px;max-height:90vh;background:var(--card);border-radius:var(--radius);box-shadow:0 24px 64px rgba(0,0,0,.4);overflow:hidden;display:flex;flex-direction:column}
+.modal-header{flex:none;display:flex;align-items:center;justify-content:space-between;padding:18px 26px;border-bottom:1px solid var(--line)}
+.modal-header h1{font-size:16px;margin:0;color:#101828;font-weight:700;line-height:1.35}
+.modal-close{flex:none;width:30px;height:30px;border-radius:8px;border:none;background:transparent;color:var(--ink-2);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:#F1F4F9;color:var(--ink)}
+.modal-body{flex:1 1 auto;overflow-y:auto}
+.license{margin:20px 32px 0}
+.license .box{background:var(--amber-bg);border:1px solid #F3D9A0;color:var(--amber);border-radius:10px;padding:12px 16px;font-size:12.5px;line-height:1.5}
+.meta-block{padding:20px 32px 4px}
+.meta-row{display:flex;flex-wrap:wrap;gap:14px}
+.meta-fld{flex:1;min-width:150px}
+.meta-fld label{display:block;font-size:12px;color:var(--ink-2);margin-bottom:5px;font-weight:600}
+.meta-fld input,.meta-fld select{width:100%;height:38px;border:1px solid var(--line);border-radius:8px;padding:0 12px;font-family:inherit;font-size:13px;color:var(--ink);background:#fff}
+.instructions{margin:20px 32px 0;background:var(--tint);border:1px solid #D7E6FF;border-radius:10px;padding:14px 16px;font-size:13px;color:#1E3A6E;line-height:1.6}
+.section-title{padding:24px 32px 4px;font-size:12.5px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.03em}
+.timeframe{display:flex;flex-wrap:wrap;gap:10px;padding:8px 32px 4px}
+.timeframe label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink);background:#F7F9FC;border:1px solid var(--line);border-radius:8px;padding:7px 12px}
+.timeframe input[type=text]{height:26px;border:1px solid var(--line);border-radius:6px;padding:0 8px;font-size:11.5px;width:110px}
+.timeframe input[type=radio]{accent-color:var(--navy)}
+.two-tables{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;padding:14px 32px 6px}
+.subhead{font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.subnote{font-size:11px;color:var(--ink-2);margin-bottom:10px;line-height:1.4}
+.scale-legend{display:flex;gap:8px;margin-bottom:8px}
+.scale-legend span{font-size:9.5px;font-weight:700;color:var(--ink-2);background:#F1F4F9;border:1px solid var(--line);border-radius:999px;padding:3px 8px}
+.srow{display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.srow:first-of-type{border-top:none}
+.snum{width:18px;height:18px;border-radius:5px;background:var(--tint);color:var(--blue-dark);font-weight:700;font-size:9.5px;display:flex;align-items:center;justify-content:center;flex:none}
+.stext{flex:1;font-size:11.5px;line-height:1.35;color:var(--ink)}
+.sopts{display:flex;gap:6px;flex:none}
+.sopt{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9px;color:var(--ink-2);font-weight:700;min-width:20px}
+.sopt input{width:14px;height:14px;accent-color:var(--navy)}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;padding:16px 32px}
+.demo-fld label{display:block;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px}
+.chiprow label{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink);background:#F7F9FC;border:1px solid var(--line);border-radius:999px;padding:6px 11px}
+.chiprow input{width:14px;height:14px;accent-color:var(--navy)}
+.demo-fld input[type=number]{width:140px;height:36px;border:1px solid var(--line);border-radius:8px;padding:0 12px;font-family:inherit;font-size:13px}
+.tf-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;padding:14px 32px 6px}
+.trow{display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.trow:first-of-type{border-top:none}
+.ttext{flex:1;font-size:11.5px;line-height:1.35;color:var(--ink)}
+.topts{display:flex;gap:8px;flex:none}
+.topt{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;color:var(--ink-2);font-weight:700;min-width:26px}
+.topt input{width:14px;height:14px;accent-color:var(--navy)}
+.copyright{margin:16px 32px 28px;font-size:10.5px;color:var(--ink-3);line-height:1.6;text-align:center;border-top:1px solid var(--line);padding-top:14px}
+.modal-footer{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 26px;border-top:1px solid var(--line);background:#fff}
+.legend-text{font-size:12px;color:var(--ink-2);font-weight:600}
+.footer-actions{display:flex;gap:10px}
+.btn-cancel{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:9px;padding:10px 22px;font-weight:600;font-size:13px;cursor:pointer}
+.btn-cancel:hover{background:#F7F9FC}
+.btn-save{border:none;background:var(--navy);color:#fff;border-radius:9px;padding:10px 26px;font-weight:600;font-size:13px;cursor:pointer}
+.btn-save:hover{background:var(--navy-2)}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--navy);color:#fff;padding:10px 18px;border-radius:9px;font-size:13px;font-weight:600;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:translateY(0)}
+@media print{body{background:#fff;display:block;padding:0}.modal{max-width:100%;max-height:none;box-shadow:none;border-radius:0}.modal-footer,.toast,.license{display:none}}
+@media (max-width:760px){.two-tables,.tf-cols,.demo-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="modal">
+  <div class="modal-header">
+    <h1>SASSI-4 — Adult Form</h1>
+    <button class="modal-close" onclick="cancelForm()" title="Close" aria-label="Close">&times;</button>
+  </div>
+
+  <form class="modal-body" id="sassiForm">
+    <div class="license">
+      <div class="box">
+        <b>Licensing notice:</b> SASSI-4 is a proprietary, copyrighted instrument (© 1990–2016 Miller Woods, LLC / The SASSI Institute). The source document states it may not be reproduced in part or whole in any format without authorization. Confirm your organization holds a valid SASSI license and reproduction/EHR-integration rights before enabling this form for clinical use.
+      </div>
+    </div>
+
+    <div class="meta-block">
+      <div class="meta-row">
+        <div class="meta-fld"><label>Name / ID</label><input type="text" name="clientName"></div>
+        <div class="meta-fld"><label>Date</label><input type="date" name="dateAdministered"></div>
+        <div class="meta-fld"><label>Gender</label><input type="text" name="gender"></div>
+        <div class="meta-fld"><label>Age</label><input type="number" name="age" min="0"></div>
+      </div>
+    </div>
+
+    <div class="instructions">
+      For each item below, indicate how often you have experienced the situation described <b>during the time frame</b> selected.
+    </div>
+
+    <div class="timeframe" id="timeframeGroup">
+      <label><input type="radio" name="timeframe" value="entire_life">Your entire life</label>
+      <label><input type="radio" name="timeframe" value="past_6mo">The past six months</label>
+      <label><input type="radio" name="timeframe" value="past_12mo">The past twelve months</label>
+      <label><input type="radio" name="timeframe" value="6mo_before">The six months before <input type="text" name="timeframeBefore" placeholder="date"></label>
+      <label><input type="radio" name="timeframe" value="6mo_since">The six months since <input type="text" name="timeframeSince" placeholder="date"></label>
+    </div>
+
+    <div class="two-tables" id="scaleTables"></div>
+
+    <div class="section-title">Background Information</div>
+    <div class="demo-grid" id="demoGrid"></div>
+
+    <div class="section-title">True / False Items</div>
+    <div class="instructions" style="margin:8px 32px 0">
+      For each statement, indicate whether it tends to be <b>True</b> or <b>False</b> for you. There are no right or wrong answers — please answer every item.
+    </div>
+    <div class="tf-cols" id="tfItems"></div>
+
+    <div class="copyright">
+      SASSI-4 Adult Form. It is illegal to reproduce this form, in part or in whole, in any format. © 1990–2016 Miller Woods, LLC. Digitized within Nova Health EHR for licensed clinical use only.
+    </div>
+  </form>
+
+  <div class="modal-footer">
+    <div class="legend-text" id="progressLabel">0 of 105 answered</div>
+    <div class="footer-actions">
+      <button class="btn-cancel" onclick="cancelForm()">Cancel</button>
+      <button class="btn-save" onclick="submitForm()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SCALE_LABELS = ["Never","Once or Twice","Several Times","Repeatedly"];
+
+const FVA = [
+  "Had drinks (beer, wine, liquor) with lunch?",
+  "Taken a drink or drinks to help you talk about your feelings or ideas?",
+  "Taken a drink or drinks to relieve a tired feeling or give you energy to keep going?",
+  "Had more to drink than you intended to?",
+  "Experienced physical problems after drinking (e.g., nausea, seeing/hearing problems, dizziness, etc.)?",
+  "Gotten into trouble on the job, in school, or with the law because of your drinking?",
+  "Became depressed after having sobered up?",
+  "Argued with your family or friends because of your drinking?",
+  "Had the effects of drinking recur after not drinking for a while (e.g., flashbacks, hallucinations, etc.)?",
+  "Had problems in relationships because of your drinking (e.g., loss of friends, separation, divorce, etc.)?",
+  "Became nervous or had the shakes after having sobered up?",
+  "Tried to commit suicide while drunk?",
+  "Found myself craving a drink or a particular drug?"
+];
+
+const FVOD = [
+  "Misused medications or took drugs to improve your thinking and feelings?",
+  "Misused medications or took drugs to help you feel better about a problem?",
+  "Misused medications or took drugs to become more aware of your senses (e.g., sight, hearing, touch, etc.)?",
+  "Misused medications or took drugs to improve your enjoyment of sex?",
+  "Misused medications or took drugs to help forget that you feel helpless and unworthy?",
+  "Misused medications or took drugs to forget school, work or family pressures?",
+  "Gotten into trouble at home, work, or with the police because of medications or drug-related activities?",
+  "Gotten really stoned or wiped out on drugs (more than just high)?",
+  "Tried to get a hold of some prescription drug (e.g., tranquilizers, pain killers, pills to calm nerves, sleep aids, etc.)?",
+  "Spent your spare time in drug-related activities (e.g., talking about drugs, buying, selling, taking, etc.)?",
+  "Used drugs or medications and alcohol at the same time?",
+  "Kept taking medications or drugs in order to avoid pain or withdrawal?",
+  "Felt your misuse of medications, alcohol, or drugs has kept you from getting what you want out of life?",
+  "Took a higher dose or different medications than your doctor prescribed in order to get the relief you need?",
+  "Used prescription drugs that were not prescribed for you?",
+  "Your doctor denied your request for medications you needed?",
+  "Been accepted into a treatment program because of misuse of medications, alcohol, or drugs?",
+  "Engaged in activity that could have been physically dangerous after (or while) drinking or using drugs or medications?"
+];
+
+const TF_ITEMS = [
+"People know they can count on me for solutions.",
+"Most people make some mistakes in their lives.",
+"I usually “go along” and do what others are doing.",
+"I have never been in trouble with the police.",
+"I was always well behaved in school.",
+"I like doing things on the spur of the moment.",
+"I have not lived the way I should.",
+"I can be friendly with people who do many wrong things.",
+"I do not like to sit and daydream.",
+"No one has ever criticized or punished me.",
+"Sometimes I have a hard time sitting still.",
+"People would be better off if they took my advice.",
+"At times I feel worn out for no special reason.",
+"I am a restless person.",
+"It is better not to talk about personal problems.",
+"I have had days, weeks or months when I couldn't get much done because I just wasn't up to it.",
+"I am very respectful of authority.",
+"I come up with good strategies.",
+"I have been tempted to leave home.",
+"I often feel that strangers look at me with disapproval.",
+"Other people would fall apart if they had to deal with what I handle.",
+"I have avoided people I did not want to speak to.",
+"Some crooks are so clever that I hope they get away with what they have done.",
+"My school teachers had some problems with me.",
+"I have never done anything dangerous just for fun.",
+"I need to have something to do so I don't get bored.",
+"I have sometimes drunk too much.",
+"Much of my life is uninteresting.",
+"Sometimes I wish I could control myself better.",
+"I believe that people sometimes get confused.",
+"Sometimes I am no good for anything at all.",
+"I break more laws than many people.",
+"If some friends and I were in trouble together, I would rather take the whole blame than tell on them.",
+"Crying does not help.",
+"I think there is something wrong with my memory.",
+"I have sometimes been tempted to hit people.",
+"Most people would lie to get what they want.",
+"I always feel sure of myself.",
+"I have never broken a major law.",
+"There have been times when I have done things I couldn't remember later.",
+"I think carefully about all my actions.",
+"I have used too much alcohol or “pot,” or used too often.",
+"Nearly everyone enjoys being picked on and made fun of.",
+"I like to obey the law.",
+"I frequently make lists of things to do.",
+"I think I know some pretty undesirable types.",
+"Most people will laugh at a joke now and then.",
+"I have rarely been punished.",
+"I use tobacco regularly.",
+"At times I have been so full of energy that I felt I didn't need sleep for days at a time.",
+"I have sometimes sat around when I should have been working.",
+"I am often resentful.",
+"I take all my responsibilities seriously.",
+"I do most of my drinking or drug use away from home.",
+"I have had a drink first thing in the morning to steady my nerves or to get rid of a hangover.",
+"While I was a teenager, I began drinking or using other drugs regularly.",
+"One of my parents was/is a heavy drinker or drug user.",
+"When I drink or use drugs I tend to get into trouble.",
+"My drinking or other drug use causes problems between me and my family.",
+"New activities can be a strain if I can't drink or use when I want.",
+"I frequently use non-prescription antacids or digestion medicine.",
+"I have never felt sad over anything.",
+"I have neglected obligations to family or work because of my drinking or using drugs.",
+"I am usually happy.",
+"I'm good at figuring out the plot in a spy drama or murder mystery long before the end.",
+"I have wished I could cut down my drinking or drug use.",
+"I am a binge drinker/drug user.",
+"I often use energy drinks or other over-the-counter products to get me through my day.",
+"I'm reluctant to tell my doctors about all the medications I'm using.",
+"My doctors have not prescribed me enough medication to get the relief I need.",
+"I know that my drinking/using is making my problems worse.",
+"I have built up a tolerance to the alcohol, drugs, or medications I've been using.",
+"Over time I have noticed I drink or use more than I used to.",
+"I have worried about my parent(s)' drinking or drug use."
+];
+
+const DEMO = [
+  {key:"grade", label:"Highest Grade Completed", options:["1-4","5-8","9","10","11","12/GED","Some College","2 Year College","4 Year College","Graduate Degree"]},
+  {key:"employment", label:"Employment Status", options:["Full-time","Part-time","Not Employed","Student","Homemaker","Disabled","Retired"]},
+  {key:"ethnicity", label:"Ethnic Origin", options:["American Indian or Alaska Native","Asian","Black or African American","Canadian Native","Hispanic","Native Hawaiian or Pacific Islander","White","Multiracial","Other"]},
+  {key:"marital", label:"Marital Status", options:["Married","Unmarried Couple","Single","Divorced","Widowed","Separated"]},
+  {key:"income", label:"Weekly Family Net Income", options:["Prefer not to answer","$0","Less than $200","$200-300","$301-400","$401-500","$501-600","$601-700","$701-800","$801-900","Over $900","Not Sure"]}
+];
+
+let scaleCount = 0;
+const scaleWrap = document.getElementById('scaleTables');
+
+function buildScaleTable(title, note, items, prefix){
+  const col = document.createElement('div');
+  const legend = SCALE_LABELS.map((l,i)=>`<span>${i} ${l}</span>`).join('');
+  col.innerHTML = `<div class="subhead">${title}</div><div class="subnote">${note}</div><div class="scale-legend">${legend}</div>`;
+  const list = document.createElement('div');
+  items.forEach((text,i)=>{
+    scaleCount++;
+    const n = i+1;
+    const row = document.createElement('div');
+    row.className = 'srow';
+    row.innerHTML = `
+      <div class="snum">${n}</div>
+      <div class="stext">${text}</div>
+      <div class="sopts">
+        ${[0,1,2,3].map(v=>`<label class="sopt"><input type="radio" name="${prefix}${n}" value="${v}" onchange="recalc()">${v}</label>`).join('')}
+      </div>`;
+    list.appendChild(row);
+  });
+  col.appendChild(list);
+  scaleWrap.appendChild(col);
+}
+buildScaleTable("FVA — Face-Valid Alcohol", "“Drinks” and “drinking” refer to any type of alcohol — beer, wine, hard liquor, etc.", FVA, "fva");
+buildScaleTable("FVOD — Face-Valid Other Drugs", "“Misuse” means taking medications in larger amounts than prescribed, longer than prescribed, or using medications not prescribed for you. “Drugs” include pot, cocaine, meth, heroin, etc.", FVOD, "fvod");
+
+const demoGrid = document.getElementById('demoGrid');
+DEMO.forEach(d=>{
+  const fld = document.createElement('div');
+  fld.className = 'demo-fld';
+  fld.innerHTML = `<label>${d.label}</label><div class="chiprow">${d.options.map(o=>`<label><input type="radio" name="demo_${d.key}" value="${o.replace(/"/g,'&quot;')}">${o}</label>`).join('')}</div>`;
+  demoGrid.appendChild(fld);
+});
+const hhFld = document.createElement('div');
+hhFld.className = 'demo-fld';
+hhFld.innerHTML = `<label>Number of People in Household</label><input type="number" min="0" name="demo_household">`;
+demoGrid.appendChild(hhFld);
+
+const tfWrap = document.getElementById('tfItems');
+const mid = Math.ceil(TF_ITEMS.length/2);
+[TF_ITEMS.slice(0,mid), TF_ITEMS.slice(mid)].forEach((chunk, colIdx)=>{
+  const col = document.createElement('div');
+  chunk.forEach((text,i)=>{
+    const n = colIdx===0 ? i+1 : mid+i+1;
+    const row = document.createElement('div');
+    row.className = 'trow';
+    row.innerHTML = `
+      <div class="ttext"><b>${n}.</b> ${text}</div>
+      <div class="topts">
+        <label class="topt"><input type="radio" name="tf${n}" value="T" onchange="recalc()">T</label>
+        <label class="topt"><input type="radio" name="tf${n}" value="F" onchange="recalc()">F</label>
+      </div>`;
+    col.appendChild(row);
+  });
+  tfWrap.appendChild(col);
+});
+
+const TOTAL_ITEMS = scaleCount + TF_ITEMS.length;
+
+function recalc(){
+  const answered = document.querySelectorAll('#scaleTables input:checked, #tfItems input:checked').length;
+  document.getElementById('progressLabel').textContent = `${answered} of ${TOTAL_ITEMS} answered`;
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 1800);
+}
+
+function cancelForm(){
+  if(confirm('Discard changes and reset this form?')){
+    document.getElementById('sassiForm').reset();
+    recalc();
+    showToast('Changes discarded');
+  }
+}
+
+function submitForm(){
+  const answered = document.querySelectorAll('#scaleTables input:checked, #tfItems input:checked').length;
+  if(answered < TOTAL_ITEMS){
+    showToast(`Please answer all ${TOTAL_ITEMS} items before submitting`);
+    return;
+  }
+  showToast('SASSI-4 saved');
+}
+</script>
+</body>
+</html>
